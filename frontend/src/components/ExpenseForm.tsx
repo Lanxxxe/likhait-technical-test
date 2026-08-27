@@ -7,6 +7,7 @@ import { ExpenseFormData, Category } from "../types";
 import { TextField, SelectBox, Button } from "../vibes";
 import { useExpenseForm } from "../hooks/useExpenseForm";
 import { getCategoryEmoji } from "../constants/categoryEmojis";
+import { formatDate } from "../utils/expenseUtils";
 
 interface ExpenseFormProps {
   categories: Category[];
@@ -85,6 +86,7 @@ export function ExpenseForm({
         label="Date"
         type="date"
         value={formData.date}
+        max={formatDate(new Date())}
         onChange={(e) => handleChange("date", e.target.value)}
         error={errors.date}
         fullWidth
