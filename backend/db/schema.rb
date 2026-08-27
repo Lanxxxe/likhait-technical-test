@@ -26,6 +26,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_02_18_000002) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["category_id"], name: "index_expenses_on_category_id"
+    t.index ["date"], name: "index_expenses_on_date"
   end
 
   add_foreign_key "expenses", "categories"
