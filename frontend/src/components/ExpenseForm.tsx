@@ -3,12 +3,13 @@
  */
 
 import React from "react";
-import { ExpenseFormData } from "../types";
-import { EXPENSE_CATEGORIES } from "../constants/categories";
+import { ExpenseFormData, Category } from "../types";
 import { TextField, SelectBox, Button } from "../vibes";
 import { useExpenseForm } from "../hooks/useExpenseForm";
+import { getCategoryEmoji } from "../constants/categoryEmojis";
 
 interface ExpenseFormProps {
+  categories: Category[];
   initialData?: Partial<ExpenseFormData>;
   onSubmit: (data: ExpenseFormData) => Promise<void>;
   onCancel?: () => void;
@@ -16,6 +17,7 @@ interface ExpenseFormProps {
 }
 
 export function ExpenseForm({
+  categories,
   initialData,
   onSubmit,
   onCancel,
@@ -39,9 +41,9 @@ export function ExpenseForm({
     marginTop: "0.5rem",
   };
 
-  const categoryOptions = EXPENSE_CATEGORIES.map((category) => ({
-    value: category,
-    label: category,
+  const categoryOptions = categories.map((category) => ({
+    value: category.name,
+    label: `${getCategoryEmoji(category.name)} ${category.name}`,
   }));
 
   return (

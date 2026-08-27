@@ -17,6 +17,7 @@ export function Button({
   fullWidth = false,
   children,
   disabled,
+  style,
   ...props
 }: ButtonProps) {
   const getVariantStyles = () => {
